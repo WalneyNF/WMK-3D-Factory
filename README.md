@@ -7,13 +7,13 @@
 
 Este projeto é um fork do [Blockbench](https://github.com/JannisX11/blockbench), desenvolvido originalmente por **JannisX11 e colaboradores**. Nosso objetivo é acrescentar geradores paramétricos, biblioteca de componentes, receitas JSON, ferramentas de montagem e integração com jogos, sem perder os recursos originais de edição 3D, texturização e animação.
 
-> **Estado atual:** fundação experimental 0.1.0. O editor de base é o Blockbench 5.2.3. O primeiro plugin WMK foi adicionado para testes; as demais ferramentas estão no planejamento. Não anunciamos geradores de aeronaves completas ou recursos de IA como implementados.
+> **Estado atual:** WMK Geometry Lab 0.3.0 experimental. Loft 0.2 validado visualmente pelo mantenedor; montagem R22 0.3 publicada e aguardando teste no navegador.
 
 ## Primeiro plugin: WMK Geometry Lab
 
 Arquivo: [wmk/plugins/wmk_geometry_lab.js](wmk/plugins/wmk_geometry_lab.js)
 
-O primeiro laboratório contém o **Gerador Loft**, que constrói uma malha 3D editável conectando seções elípticas ao longo de um eixo. O formato inicial se assemelha a uma fuselagem simples e permite configurar comprimento, largura, altura, número de seções e lados. Ele **não é ainda um modelo Robinson R22**.
+O laboratório contém o **Gerador Loft**, que constrói uma malha 3D editável conectando seções elípticas ao longo de um eixo. O formato inicial se assemelha a uma fuselagem simples e permite configurar comprimento, largura, altura, número de seções e lados. O Loft gera formas básicas. A versão 0.3 acrescenta uma montagem R22 experimental de peças independentes.
 
 ### Como experimentar no navegador
 
@@ -25,7 +25,7 @@ O primeiro laboratório contém o **Gerador Loft**, que constrói uma malha 3D e
 6. Configure parâmetros, confirme e edite a malha no viewport; teste Ctrl+Z para desfazer.
 7. Salve o projeto no formato nativo `.bbmodel` antes de exportá-lo.
 
-**Atenção:** o plugin foi baseado na API e no código-fonte do Blockbench 5.x, mas ainda precisa ser validado na interface do navegador e na compilação Windows. Se ocorrer algum erro no console, registre a mensagem para corrigirmos.
+**Atenção:** o plugin foi baseado na API e no código-fonte do Blockbench 5.x, com Loft validado visualmente; a montagem R22 e a compilação Windows ainda precisam ser testadas. Se ocorrer algum erro no console, registre a mensagem para corrigirmos.
 
 ### Execução do projeto
 
@@ -39,6 +39,16 @@ npm run serve
 ```
 
 Por padrão, o comando `npm run serve` disponibiliza o desenvolvimento web em **http://localhost:3000**. A porta pode mudar caso você esteja usando outro servidor. Para execução desktop (Electron), utilize `npm run dev`.
+
+## Academia WMK — documentação em português
+
+- [Manual completo de utilização](docs/manual.html)
+- [Como criar plugins JavaScript](docs/plugins.html)
+- [Aircraft Studio: R22 e matemática dos geradores](docs/aircraft.html)
+
+## Gerar o primeiro helicóptero
+
+Atualize o plugin local para 0.3.0. Em um Modelo Genérico vazio, abra **Tools → WMK Factory: Gerar R22 experimental**, selecione escala e resolução. A montagem é low-poly e ainda não tem vidros, texturas ou animações.
 
 ### Próximos passos
 
