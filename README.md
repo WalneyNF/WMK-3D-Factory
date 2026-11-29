@@ -75,3 +75,11 @@ O README original do Blockbench declara uma exceção de licenciamento para **pl
 - **Referência de API:** https://www.blockbench.net/wiki/docs/plugin
 
 Este fork não é um lançamento oficial do projeto Blockbench.
+
+
+## WMK Component Lab 0.1.0
+
+Novo plugin independente com nove experimentos: vaso, roda, garrafa, tubo, mola, engrenagem, asa, banco e esqui. Instale `wmk/plugins/wmk_component_lab.js` e abra Tools → WMK Factory: Component Lab. A galeria gera dez malhas. Sintaxe validada; teste visual pendente.
+
+- [Manual e matemática do Component Lab](docs/component-lab.html)
+- [Código do plugin](wmk/plugins/wmk_component_lab.js)
