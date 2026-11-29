@@ -1,5 +1,5 @@
 /*
- * WMK Geometry Lab - Loft 0.3.0
+ * WMK Geometry Lab - Loft 0.4.0
  * Plugin independente para Blockbench 5.x.
  * Copyright (c) 2026 Walney Moreira Klein
  * Licença MIT para este arquivo (não altera a GPL do Blockbench).
@@ -142,7 +142,21 @@
     const box=(name,x,y,z,a,b,d)=>add(name,[[x-a,y-b,z-d],[x+a,y-b,z-d],[x+a,y+b,z-d],[x-a,y+b,z-d],[x-a,y-b,z+d],[x+a,y-b,z+d],[x+a,y+b,z+d],[x-a,y+b,z+d]],[[3,2,1,0],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]);
     Undo.initEdit({elements:created,outliner:true,selection:true});
     try{
-      tube('R22 - cabine',[[-16,9,0,1,1],[-13,10,0,5,4],[-8,12,0,7,8],[0,12,0,7.5,8],[7,10,0,6,6],[11,9,0,3,3]]);
+      const profiles=[[-16,9,.6,.8],[-14,10,3.5,3.8],[-11,11,5.8,6.4],[-7,12,7,7.7],[-3,12,7.5,8],[1,12,7.5,7.8],[5,11,6.7,6.8],[8,10,5,4.8],[11,9,2.5,2.5]];
+      const at=x=>{let i=0;while(i<profiles.length-2&&x>profiles[i+1][0])i++;const a=profiles[i],b=profiles[i+1],t=(x-a[0])/(b[0]-a[0]);return [x,...a.slice(1).map((q,j)=>q+(b[j+1]-q)*t)];};
+      const point=(x,a,offset=0)=>{const p=at(x);return [x,p[1]+(p[3]+offset)*Math.sin(a),(p[2]+offset)*Math.cos(a)];};
+      const patch=(name,x0,x1,a0,a1,rows,cols,offset=.08)=>{const verts=[],faces=[];for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++)verts.push(point(x0+(x1-x0)*i/rows,a0+(a1-a0)*j/cols,offset));for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const k=i*(cols+1)+j;faces.push([k,k+cols+1,k+cols+2,k+1]);}return add(name,verts,faces);};
+      if(v.legacy){tube('R22 - cabine',[[-16,9,0,1,1],[-13,10,0,5,4],[-8,12,0,7,8],[0,12,0,7.5,8],[7,10,0,6,6],[11,9,0,3,3]]);}else{
+      tube('R22 - cabine',Array.from({length:25},(_,i)=>{const p=at(-16+27*i/24);return [p[0],p[1],0,p[2],p[3]];}));
+      patch('R22 - parabrisas direito',-14,-4,.15,1.48,12,10,.22);
+      patch('R22 - parabrisas esquerdo',-14,-4,1.66,2.99,12,10,.22);
+      patch('R22 - janela direita',-3.5,4,.12,1.05,10,8,.22);
+      patch('R22 - janela esquerda',-3.5,4,2.09,3.02,10,8,.22);
+      patch('R22 - porta direita',-3.5,5,-.9,.08,10,8,.18);
+      patch('R22 - porta esquerda',-3.5,5,3.06,4.04,10,8,.18);
+      tube('R22 - coluna central',Array.from({length:12},(_,i)=>[...point(-14+10*i/11,Math.PI/2,.35),.16,.16]),8);
+      tube('R22 - cubo rotor',[[0,24.7,0,1.25,1.25],[0,25.7,0,1.25,1.25]],12);
+      }
       tube('R22 - cauda',[[8,12,0,2.2,2.2],[20,13,0,1.6,1.6],[39,15,0,.7,.7]]);
       tube('R22 - mastro',[[0,18,0,.9,.9],[0,25,0,.65,.65]],12);
       box('R22 - pa principal A',18,25,0,18,.22,1.15);
@@ -168,7 +182,7 @@
     author: 'Walney Moreira Klein',
     description: 'Geradores paramétricos de malhas para o WMK 3D Factory.',
     icon: 'fa-gem',
-    version: '0.3.0',
+    version: '0.4.0',
     min_version: '5.0.0',
     variant: 'both',
     onload() {
@@ -195,7 +209,7 @@
         }
       });
       MenuBar.menus.tools.addAction(action);
-      aircraftAction=new Action('wmk_r22_generate',{name:'WMK Factory: Gerar R22 experimental',icon:'flight',condition:()=>!!(Project&&Format&&Format.meshes&&Modes.edit),click(){new Dialog({id:'wmk_r22',title:'WMK Aircraft Studio - R22',form:{scale:{label:'Escala',type:'number',value:1,min:.1,max:5},detail:{label:'Resolução radial',type:'select',value:'20',options:{12:'Baixa',20:'Média',32:'Alta'}}},onConfirm:buildAircraft}).show();}});
+      aircraftAction=new Action('wmk_r22_generate',{name:'WMK Factory: Gerar R22 experimental',icon:'flight',condition:()=>!!(Project&&Format&&Format.meshes&&Modes.edit),click(){new Dialog({id:'wmk_r22',title:'WMK Aircraft Studio - R22',form:{scale:{label:'Escala',type:'number',value:1,min:.1,max:5},legacy:{label:'Usar cabine original 0.3',type:'checkbox',value:false},detail:{label:'Resolução radial',type:'select',value:'20',options:{12:'Baixa',20:'Média',32:'Alta'}}},onConfirm:buildAircraft}).show();}});
       MenuBar.menus.tools.addAction(aircraftAction);
     },
     onunload() {
