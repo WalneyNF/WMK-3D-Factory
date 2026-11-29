@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WMK 3D Factory | Academia</title><style>body{background:#101827;color:#e4edf6;font:17px/1.65 system-ui;max-width:950px;margin:auto;padding:24px}img{width:min(100%,650px)}a{color:#60d7ff}h1,h2{color:#7edbff}pre{background:#080e19;padding:18px;overflow:auto;border:1px solid #30445a}nav,footer{padding:18px 0;border-bottom:1px solid #30445a}</style><header><img src="../assets/branding/wmk-3d-factory-logo.svg" alt="WMK 3D Factory"></header><nav><a href="manual.html">Manual</a> · <a href="plugins.html">Plugins</a> · <a href="aircraft.html">Aircraft Studio</a></nav><main><h1>Desenvolvimento de plugins JavaScript</h1><p>Plugins externos usam a API do Blockbench. O exemplo abaixo registra uma ação em Tools e remove a ação ao descarregar.</p><pre>Plugin.register('wmk_hello', {
+  title: 'WMK Hello',
+  author: 'WMK',
+  version: '1.0.0',
+  variant: 'both',
+  onload() {
+    this.action = new Action('wmk_hello_action', {
+      name: 'WMK: Olá',
+      click() { Blockbench.showQuickMessage('Olá!', 2000); }
+    });
+    MenuBar.menus.tools.addAction(this.action);
+  },
+  onunload() { this.action?.delete(); }
+});</pre><p>Salve como wmk_hello.js e carregue como extensão local. Exemplo didático ainda não executado separadamente.</p><h2>API de geometria</h2><p>Mesh cria a malha; addVertices retorna chaves; MeshFace recebe chaves de vértices; addFaces registra faces; init adiciona a malha ao projeto. Undo.initEdit e Undo.finishEdit delimitam a operação. Canvas.updateView atualiza a visualização.</p><h2>Estudo do código</h2><p><a href="../wmk/plugins/wmk_geometry_lab.js">Plugin WMK completo</a> — gerador Loft, presets, montagem R22 e validação de parâmetros. Consulte também js/modeling/mesh/add_mesh.ts e js/plugin_loader.ts no repositório.</p><h2>Boas práticas</h2><p>Use identificadores únicos, valide dados, limite resolução, evite acesso a chaves de API no frontend, remova ações no unload e teste desfazer, recarregar e exportar. Preserve a GPL do núcleo; a exceção de plugins externos permite licenciamento separado.</p><p><a href="https://www.blockbench.net/wiki/docs/plugin">Documentação original da API</a>.</p></main><footer>Walney Moreira Klein — walneyk@hotmail.com | Base Blockbench: JannisX11 e colaboradores.</footer></html>
