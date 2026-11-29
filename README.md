@@ -17,10 +17,10 @@ O primeiro laboratório contém o **Gerador Loft**, que constrói uma malha 3D e
 1. Abra o Blockbench (seu fork em execução local).
 2. Crie um projeto em **Arquivo > Novo > Modelo Genérico**.
 3. Abra **Arquivo > Extensões** (gerenciador de plugins) e procure a opção de carregar um plugin de um arquivo local. Alternativamente, a documentação oficial informa que é possível arrastar o arquivo JS para o Blockbench.
-4. Baixe [wmk_geometry_lab.js](wmk/plugins/wmk_geometry_lab.js) do repositório usando **Raw > Salvar como**, preservando a extensão \`.js\`.
+4. Baixe [wmk_geometry_lab.js](wmk/plugins/wmk_geometry_lab.js) do repositório usando **Raw > Salvar como**, preservando a extensão `.js`.
 5. Carregue o plugin. Acesse **Ferramentas > WMK Factory: Gerar Loft**.
 6. Configure parâmetros, confirme e edite a malha no viewport; teste Ctrl+Z para desfazer.
-7. Salve o projeto no formato nativo \`.bbmodel\` antes de exportá-lo.
+7. Salve o projeto no formato nativo `.bbmodel` antes de exportá-lo.
 
 **Atenção:** o plugin foi baseado na API e no código-fonte do Blockbench 5.x, mas ainda precisa ser validado na interface do navegador e na compilação Windows. Se ocorrer algum erro no console, registre a mensagem para corrigirmos.
 
@@ -28,14 +28,14 @@ O primeiro laboratório contém o **Gerador Loft**, que constrói uma malha 3D e
 
 Requer Node.js >= 20.
 
-\`\`\`powershell
+```powershell
 git clone https://github.com/WalneyNF/WMK-3D-Factory.git
 cd WMK-3D-Factory
 npm install
 npm run serve
-\`\`\`
+```
 
-Por padrão, o comando \`npm run serve\` disponibiliza o desenvolvimento web em **http://localhost:3000**. A porta pode mudar caso você esteja usando outro servidor. Para execução desktop (Electron), utilize \`npm run dev\`.
+Por padrão, o comando `npm run serve` disponibiliza o desenvolvimento web em **http://localhost:3000**. A porta pode mudar caso você esteja usando outro servidor. Para execução desktop (Electron), utilize `npm run dev`.
 
 ### Próximos passos
 
@@ -53,7 +53,7 @@ Veja [docs/ROADMAP-WMK.md](docs/ROADMAP-WMK.md).
 
 O **código original do Blockbench e suas modificações derivadas** continuam sob **GPL-3.0-or-later**, de acordo com [LICENSE.MD](LICENSE.MD). Mantenha os avisos autorais e distribua o código-fonte correspondente ao distribuir versões modificadas.
 
-O README original do Blockbench declara uma exceção de licenciamento para **plugins e temas externos** que utilizam sua API. O plugin WMK independente em \`wmk/plugins/wmk_geometry_lab.js\` é disponibilizado sob **licença MIT**, não alterando a licença do núcleo. Confira os termos aplicáveis antes de redistribuir versões integradas.
+O README original do Blockbench declara uma exceção de licenciamento para **plugins e temas externos** que utilizam sua API. O plugin WMK independente em `wmk/plugins/wmk_geometry_lab.js` é disponibilizado sob **licença MIT**, não alterando a licença do núcleo. Confira os termos aplicáveis antes de redistribuir versões integradas.
 
 - **Projeto original:** [Blockbench — JannisX11 e colaboradores](https://github.com/JannisX11/blockbench)
 - **Desenvolvimento WMK:** Walney Moreira Klein — walneyk@hotmail.com
