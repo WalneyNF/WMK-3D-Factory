@@ -1,5 +1,8 @@
 # WMK 3D Factory
 
+![Logo WMK 3D Factory](assets/branding/wmk-3d-factory-logo.svg)
+
+
 **Fábrica de modelos 3D para jogos — baseada no Blockbench.**
 
 Este projeto é um fork do [Blockbench](https://github.com/JannisX11/blockbench), desenvolvido originalmente por **JannisX11 e colaboradores**. Nosso objetivo é acrescentar geradores paramétricos, biblioteca de componentes, receitas JSON, ferramentas de montagem e integração com jogos, sem perder os recursos originais de edição 3D, texturização e animação.
