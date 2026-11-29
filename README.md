@@ -1,62 +1,64 @@
-# Blockbench
+# WMK 3D Factory
 
-Blockbench is a free and open source model editor for low-poly models with pixel art textures.
-Models can be exported into standardized formats, to be shared, rendered, 3D-printed, or used in game engines. There are also multiple dedicated formats for Minecraft Java and Bedrock Edition with format-specific features. 
+**Fábrica de modelos 3D para jogos — baseada no Blockbench.**
 
-Blockbench features a modern and beginner friendly interface, but also offers lots of customization and advanced features for experienced 3D artists. Plugins can extend the functionality of the program even further.
+Este projeto é um fork do [Blockbench](https://github.com/JannisX11/blockbench), desenvolvido originalmente por **JannisX11 e colaboradores**. Nosso objetivo é acrescentar geradores paramétricos, biblioteca de componentes, receitas JSON, ferramentas de montagem e integração com jogos, sem perder os recursos originais de edição 3D, texturização e animação.
 
-Website and download: [blockbench.net](https://www.blockbench.net)
+> **Estado atual:** fundação experimental 0.1.0. O editor de base é o Blockbench 5.2.3. O primeiro plugin WMK foi adicionado para testes; as demais ferramentas estão no planejamento. Não anunciamos geradores de aeronaves completas ou recursos de IA como implementados.
 
+## Primeiro plugin: WMK Geometry Lab
 
-![Interface](https://web.blockbench.net/content/front_page_app.png)
+Arquivo: [wmk/plugins/wmk_geometry_lab.js](wmk/plugins/wmk_geometry_lab.js)
 
+O primeiro laboratório contém o **Gerador Loft**, que constrói uma malha 3D editável conectando seções elípticas ao longo de um eixo. O formato inicial se assemelha a uma fuselagem simples e permite configurar comprimento, largura, altura, número de seções e lados. Ele **não é ainda um modelo Robinson R22**.
 
+### Como experimentar no navegador
 
-## Contribution
+1. Abra o Blockbench (seu fork em execução local).
+2. Crie um projeto em **Arquivo > Novo > Modelo Genérico**.
+3. Abra **Arquivo > Extensões** (gerenciador de plugins) e procure a opção de carregar um plugin de um arquivo local. Alternativamente, a documentação oficial informa que é possível arrastar o arquivo JS para o Blockbench.
+4. Baixe [wmk_geometry_lab.js](wmk/plugins/wmk_geometry_lab.js) do repositório usando **Raw > Salvar como**, preservando a extensão \`.js\`.
+5. Carregue o plugin. Acesse **Ferramentas > WMK Factory: Gerar Loft**.
+6. Configure parâmetros, confirme e edite a malha no viewport; teste Ctrl+Z para desfazer.
+7. Salve o projeto no formato nativo \`.bbmodel\` antes de exportá-lo.
 
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.0-4baaaa.svg)](CODE_OF_CONDUCT.MD)
+**Atenção:** o plugin foi baseado na API e no código-fonte do Blockbench 5.x, mas ainda precisa ser validado na interface do navegador e na compilação Windows. Se ocorrer algum erro no console, registre a mensagem para corrigirmos.
 
-Check out the [Contribution Guidelines](CONTRIBUTING.md).
+### Execução do projeto
 
+Requer Node.js >= 20.
 
+\`\`\`powershell
+git clone https://github.com/WalneyNF/WMK-3D-Factory.git
+cd WMK-3D-Factory
+npm install
+npm run serve
+\`\`\`
 
-## Launching Blockbench
+Por padrão, o comando \`npm run serve\` disponibiliza o desenvolvimento web em **http://localhost:3000**. A porta pode mudar caso você esteja usando outro servidor. Para execução desktop (Electron), utilize \`npm run dev\`.
 
-To launch Blockbench from source, you can clone the repository, navigate to the correct branch and launch the program in development mode using the instructions below.
-If you just want to use the latest version, please download the app from the website.
+### Próximos passos
 
-### Setup Repository
-* Install [NodeJS](https://nodejs.org/en/).
-* Then install all dependencies via
-`npm install`
+- Loft 0.2: perfis personalizados e editor de pontos de controle
+- Sweep: curvas e tubos
+- Revolve: superfícies de revolução
+- Montagem paramétrica de peças
+- Aircraft Studio: cabine, cauda, esquis e rotores
+- Exportação e verificação de GLB no WMK Airport Tycoon
+- Documentação de algoritmos e testes
 
+Veja [docs/ROADMAP-WMK.md](docs/ROADMAP-WMK.md).
 
-### Run in Electron
-Use this command or press Ctrl + Shift + B to launch Blockbench in Electron:
+## Licenças e créditos
 
-`npm run dev`
+O **código original do Blockbench e suas modificações derivadas** continuam sob **GPL-3.0-or-later**, de acordo com [LICENSE.MD](LICENSE.MD). Mantenha os avisos autorais e distribua o código-fonte correspondente ao distribuir versões modificadas.
 
-To enable debugging in VS Code, switch to the **Run & Debug** tab, select the **"Debug Renderer"** configuration, and press the green arrow button to launch.
-Now you can set breakpoints and debug inside VSCode.
+O README original do Blockbench declara uma exceção de licenciamento para **plugins e temas externos** que utilizam sua API. O plugin WMK independente em \`wmk/plugins/wmk_geometry_lab.js\` é disponibilizado sob **licença MIT**, não alterando a licença do núcleo. Confira os termos aplicáveis antes de redistribuir versões integradas.
 
+- **Projeto original:** [Blockbench — JannisX11 e colaboradores](https://github.com/JannisX11/blockbench)
+- **Desenvolvimento WMK:** Walney Moreira Klein — walneyk@hotmail.com
+- **Licença do núcleo:** GPL-3.0-or-later
+- **Licença do plugin externo WMK:** MIT
+- **Referência de API:** https://www.blockbench.net/wiki/docs/plugin
 
-### Run the web app
-Use this command to launch the web app locally:
-
-`npm run serve`
-
-Now you can open the web app in your browser under http://localhost:3000
-
-
-## Plugins
-
-Blockbench supports Javascript-based plugins. Learn more about creating plugins on [https://www.blockbench.net/wiki/docs/plugin](https://www.blockbench.net/wiki/docs/plugin).
-
-
-
-## License
-
-* The Blockbench source-code is licensed under the GPL license version 3. See `LICENSE.MD`.
-* Modifications to the source code can be made under the terms of that license.
-* Blockbench plugins (external scripts) and themes (theme files to customize the design) that interact with the Blockbench API are an exception. Plugins and themes can be created and/or published as open source, proprietary or paid software.
-* All assets created with Blockbench (models, textures, animations, screenshots etc.) are your own!
+Este fork não é um lançamento oficial do projeto Blockbench.
