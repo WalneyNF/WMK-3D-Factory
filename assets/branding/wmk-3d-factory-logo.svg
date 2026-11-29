@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+<title id="title">WMK 3D Factory</title><desc id="desc">Marca com cubo isometrico em neon azul ciano, WMK 3D Factory e Procedural Modeling Studio.</desc>
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0c1327"/><stop offset="1" stop-color="#07101c"/></linearGradient><linearGradient id="cyan" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#78fbff"/><stop offset=".55" stop-color="#27c8fd"/><stop offset="1" stop-color="#5176fe"/></linearGradient><linearGradient id="left"><stop stop-color="#1a5ab3"/><stop offset="1" stop-color="#0c2b56"/></linearGradient><linearGradient id="right"><stop stop-color="#0c376d"/><stop offset="1" stop-color="#081e37"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#24445c" stroke-opacity=".23"/></pattern></defs>
+<rect width="1200" height="480" rx="35" fill="url(#bg)"/><rect width="1200" height="480" rx="35" fill="url(#grid)"/>
+<circle cx="254" cy="237" r="178" fill="#00c9ff" opacity=".055"/><circle cx="254" cy="237" r="143" fill="none" stroke="#35cffe" opacity=".18" stroke-width="2" stroke-dasharray="7 13"/>
+<path d="M254 58V421M65 239H441" stroke="#63dffd" stroke-opacity=".13" stroke-width="2"/>
+<path d="M254 110 364 176 254 243 144 176Z" fill="#103867" stroke="url(#cyan)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M144 176 254 243 254 365 144 296Z" fill="url(#left)" stroke="#2fbbe6" stroke-width="6" stroke-linejoin="round"/>
+<path d="M364 176 254 243 254 365 364 296Z" fill="url(#right)" stroke="#378afe" stroke-width="6" stroke-linejoin="round"/>
+<path d="M254 243v122m-55-155v123m110-123v122M144 234 254 301 364 234M144 267 254 335 364 267" fill="none" stroke="#8af3ff" stroke-opacity=".18" stroke-width="2"/>
+<path d="m191 175 27 31 36-23 36 23 27-31" fill="none" stroke="url(#cyan)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M254 110v49M225 92h58M254 63v58" stroke="#74e8ff" stroke-opacity=".7" stroke-width="4"/>
+<circle cx="254" cy="110" r="8" fill="#9efaff"/><circle cx="144" cy="176" r="7" fill="#4fddff"/><circle cx="364" cy="176" r="7" fill="#538bff"/><circle cx="254" cy="365" r="8" fill="#50cafa"/>
+<text x="468" y="209" font-family="DejaVu Sans,Arial,sans-serif" font-weight="800" font-size="121" letter-spacing="4" fill="#eaf8ff">WMK</text>
+<text x="476" y="289" font-family="DejaVu Sans,Arial,sans-serif" font-weight="800" font-size="75" letter-spacing="4" fill="url(#cyan)">3D FACTORY</text>
+<path d="M478 319h626" stroke="url(#cyan)" stroke-width="3" stroke-opacity=".75"/>
+<text x="478" y="362" font-family="DejaVu Sans,Arial,sans-serif" font-weight="500" font-size="22" letter-spacing="5" fill="#9aadc7">PROCEDURAL MODELING STUDIO</text>
+<path d="M1061 77h69v69M1061 402h69v-55" fill="none" stroke="#2bbaff" stroke-opacity=".45" stroke-width="4"/>
+</svg>
