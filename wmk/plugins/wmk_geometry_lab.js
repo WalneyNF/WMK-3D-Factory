@@ -1,12 +1,12 @@
 /*
- * WMK Geometry Lab - Loft 0.2.0
+ * WMK Geometry Lab - Loft 0.3.0
  * Plugin independente para Blockbench 5.x.
  * Copyright (c) 2026 Walney Moreira Klein
  * Licença MIT para este arquivo (não altera a GPL do Blockbench).
  */
 (() => {
   'use strict';
-  let action;
+  let action, aircraftAction;
 
   const presets = {
     cabin: [[0,.12,.18,-.18],[.12,.72,.78,-.04],[.30,1,1,0],[.58,.94,.95,0],[.80,.72,.70,-.08],[1,.22,.30,-.12]],
@@ -113,12 +113,62 @@
     }
   }
 
+  // Montagem low-poly: dimensões artísticas em unidades do editor.
+  function buildAircraft(v) {
+    const created=[];
+    const scale=Number(v.scale);
+    if(!Number.isFinite(scale)||scale<=0||scale>5) return;
+    const n=Number(v.detail);
+    if(![12,20,32].includes(n)) return;
+    const add=(name,verts,faces)=>{
+      const mesh=new Mesh({name,vertices:{}});
+      const keys=verts.map(p=>mesh.addVertices(p.map(x=>x*scale))[0]);
+      faces.forEach(face=>mesh.addFaces(new MeshFace(mesh,{vertices:face.map(i=>keys[i])})));
+      created.push(mesh);mesh.init();return mesh;
+    };
+    const tube=(name,path,sides=n)=>{
+      const verts=[],faces=[];
+      path.forEach((p,i)=>{
+        const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)];
+        const t=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize();
+        const ref=Math.abs(t.y)>.95?new THREE.Vector3(0,0,1):new THREE.Vector3(0,1,0);
+        const u=new THREE.Vector3().crossVectors(ref,t).normalize(),w=new THREE.Vector3().crossVectors(t,u);
+        for(let j=0;j<sides;j++){const q=2*Math.PI*j/sides;verts.push([p[0]+u.x*p[3]*Math.cos(q)+w.x*p[4]*Math.sin(q),p[1]+u.y*p[3]*Math.cos(q)+w.y*p[4]*Math.sin(q),p[2]+u.z*p[3]*Math.cos(q)+w.z*p[4]*Math.sin(q)]);}
+      });
+      for(let i=0;i<path.length-1;i++)for(let j=0;j<sides;j++){const k=(j+1)%sides;faces.push([i*sides+j,i*sides+k,(i+1)*sides+k,(i+1)*sides+j]);}
+      for(const i of [0,path.length-1]){const p=path[i],k=verts.length;verts.push(p.slice(0,3));for(let j=0;j<sides;j++)faces.push(i===0?[k,i*sides+(j+1)%sides,i*sides+j]:[k,i*sides+j,i*sides+(j+1)%sides]);}
+      return add(name,verts,faces);
+    };
+    const box=(name,x,y,z,a,b,d)=>add(name,[[x-a,y-b,z-d],[x+a,y-b,z-d],[x+a,y+b,z-d],[x-a,y+b,z-d],[x-a,y-b,z+d],[x+a,y-b,z+d],[x+a,y+b,z+d],[x-a,y+b,z+d]],[[3,2,1,0],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]);
+    Undo.initEdit({elements:created,outliner:true,selection:true});
+    try{
+      tube('R22 - cabine',[[-16,9,0,1,1],[-13,10,0,5,4],[-8,12,0,7,8],[0,12,0,7.5,8],[7,10,0,6,6],[11,9,0,3,3]]);
+      tube('R22 - cauda',[[8,12,0,2.2,2.2],[20,13,0,1.6,1.6],[39,15,0,.7,.7]]);
+      tube('R22 - mastro',[[0,18,0,.9,.9],[0,25,0,.65,.65]],12);
+      box('R22 - pa principal A',18,25,0,18,.22,1.15);
+      box('R22 - pa principal B',-18,25,0,18,.22,1.15);
+      box('R22 - estabilizador vertical',38,18,0,2.1,4,.4);
+      box('R22 - estabilizador horizontal',30,14,0,2,.3,5);
+      tube('R22 - eixo rotor traseiro',[[39,15,-1],[39,15,2]].map(p=>[...p,.5,.5]),12);
+      box('R22 - rotor traseiro A',39,18,2, .45,3,.18);
+      box('R22 - rotor traseiro B',39,12,2, .45,3,.18);
+      for(const z of [-8,8]){
+        tube('R22 - esqui '+z,[[-17,3,z,.48,.48],[-14,1,z,.48,.48],[11,1,z,.48,.48]],12);
+        for(const x of [-8,6])tube('R22 - suporte '+x+' '+z,[[x,7,z*.55,.42,.42],[x,1,z,.42,.42]],12);
+      }
+      unselectAllElements();created[0].select();
+      Undo.finishEdit('WMK: montar R22 experimental');
+      Canvas.updateView({elements:created,selection:true,element_aspects:{geometry:true,faces:true,uv:true}});
+      Blockbench.showQuickMessage('R22 experimental: '+created.length+' componentes',3000);
+    }catch(e){console.error(e);Undo.cancelEdit();Blockbench.showMessageBox({title:'WMK Aircraft',message:String(e.message||e)});}
+  }
+
   Plugin.register('wmk_geometry_lab', {
     title: 'WMK Geometry Lab',
     author: 'Walney Moreira Klein',
     description: 'Geradores paramétricos de malhas para o WMK 3D Factory.',
     icon: 'fa-gem',
-    version: '0.2.0',
+    version: '0.3.0',
     min_version: '5.0.0',
     variant: 'both',
     onload() {
@@ -145,8 +195,11 @@
         }
       });
       MenuBar.menus.tools.addAction(action);
+      aircraftAction=new Action('wmk_r22_generate',{name:'WMK Factory: Gerar R22 experimental',icon:'flight',condition:()=>!!(Project&&Format&&Format.meshes&&Modes.edit),click(){new Dialog({id:'wmk_r22',title:'WMK Aircraft Studio - R22',form:{scale:{label:'Escala',type:'number',value:1,min:.1,max:5},detail:{label:'Resolução radial',type:'select',value:'20',options:{12:'Baixa',20:'Média',32:'Alta'}}},onConfirm:buildAircraft}).show();}});
+      MenuBar.menus.tools.addAction(aircraftAction);
     },
     onunload() {
+      if (aircraftAction) aircraftAction.delete();
       if (action) action.delete();
       action = undefined;
     }
