@@ -1,35 +1,49 @@
+<p align="center">
+  <img src="assets/branding/wmk-3d-factory-logo.svg" alt="WMK 3D Factory" width="850">
+</p>
+
 # WMK 3D Factory
 
-![Logo WMK 3D Factory](assets/branding/wmk-3d-factory-logo.svg)
+**Fábrica de modelos 3D para jogos, modelagem procedural, programação e inteligência artificial.**
 
+Fork independente do [Blockbench](https://github.com/JannisX11/blockbench), criado por JannisX11 e colaboradores. O WMK amplia o editor original com laboratórios de geometria, receitas paramétricas e ferramentas de IA.
 
-**Fábrica de modelos 3D para jogos — baseada no Blockbench.**
+![Licença](https://img.shields.io/badge/núcleo-GPL--3.0-blue)
+![Code Studio](https://img.shields.io/badge/Code%20Studio-0.5.0-00a8cc)
+[![Testes WMK](https://github.com/WalneyNF/WMK-3D-Factory/actions/workflows/wmk-tests.yml/badge.svg)](https://github.com/WalneyNF/WMK-3D-Factory/actions/workflows/wmk-tests.yml)
 
-Este projeto é um fork do [Blockbench](https://github.com/JannisX11/blockbench), desenvolvido originalmente por **JannisX11 e colaboradores**. Nosso objetivo é acrescentar geradores paramétricos, biblioteca de componentes, receitas JSON, ferramentas de montagem e integração com jogos, sem perder os recursos originais de edição 3D, texturização e animação.
+## Galeria
 
-> **Estado atual:** WMK Geometry Lab 0.3.0 experimental. Loft 0.2 validado visualmente pelo mantenedor; montagem R22 0.3 publicada e aguardando teste no navegador.
+As imagens abaixo pertencem à interface original do Blockbench, preservada neste fork. Não são capturas dos novos módulos WMK.
 
-## Primeiro plugin: WMK Geometry Lab
+| Editor 3D | Imagens de referência |
+| --- | --- |
+| ![Editor original](content/front_page_app.png) | ![Referências](content/reference_images.png) |
+| **Camadas de textura** | **Ferramentas de pintura** |
+| ![Camadas](content/layer_groups.png) | ![Pincel](content/screen_space_brush.png) |
 
-Arquivo: [wmk/plugins/wmk_geometry_lab.js](wmk/plugins/wmk_geometry_lab.js)
+### Exemplos de geometria procedural WMK
 
-O laboratório contém o **Gerador Loft**, que constrói uma malha 3D editável conectando seções elípticas ao longo de um eixo. O formato inicial se assemelha a uma fuselagem simples e permite configurar comprimento, largura, altura, número de seções e lados. O Loft gera formas básicas. A versão 0.3 acrescenta uma montagem R22 experimental de peças independentes.
+![Ilustração dos geradores WMK](assets/branding/wmk-geometry-examples.svg)
 
-### Como experimentar no navegador
+*Ilustração didática dos algoritmos, não renderização capturada do programa.*
 
-1. Abra o Blockbench (seu fork em execução local).
-2. Crie um projeto em **Arquivo > Novo > Modelo Genérico**.
-3. Abra **Arquivo > Extensões** (gerenciador de plugins) e procure a opção de carregar um plugin de um arquivo local. Alternativamente, a documentação oficial informa que é possível arrastar o arquivo JS para o Blockbench.
-4. Baixe [wmk_geometry_lab.js](wmk/plugins/wmk_geometry_lab.js) do repositório usando **Raw > Salvar como**, preservando a extensão `.js`.
-5. Carregue o plugin. Acesse **Ferramentas > WMK Factory: Gerar Loft**.
-6. Configure parâmetros, confirme e edite a malha no viewport; teste Ctrl+Z para desfazer.
-7. Salve o projeto no formato nativo `.bbmodel` antes de exportá-lo.
+## Recursos
 
-**Atenção:** o plugin foi baseado na API e no código-fonte do Blockbench 5.x, com Loft validado visualmente; a montagem R22 e a compilação Windows ainda precisam ser testadas. Se ocorrer algum erro no console, registre a mensagem para corrigirmos.
+| Módulo | Descrição |
+| --- | --- |
+| Editor 3D | Malhas, edição visual, UV, texturas e animações do Blockbench |
+| Code Studio 0.5 | Monaco local, schema JSON, autocomplete, importação e exportação de receitas |
+| Geometry Lab | Loft e montagem experimental de helicóptero R22 |
+| Component Lab | Vaso, roda, garrafa, tubo, mola, engrenagem, asa, banco e esqui |
+| Geometry API | Box, sphere, cylinder, loft, sweep, revolve e extrude |
+| AI Studio | Cadastro local de provedores e agentes; geração e envio de receitas ao editor |
+| AI Academy | Instruções e exemplos para ensinar a linguagem aos agentes |
+| Testes | 50 receitas (9 básicas e 41 variações paramétricas) e 2 casos inválidos |
 
-### Execução do projeto
+## Instalação no Windows
 
-Requer Node.js >= 20.
+Requisitos: Git, Node.js 20 ou superior e npm.
 
 ```powershell
 git clone https://github.com/WalneyNF/WMK-3D-Factory.git
@@ -38,48 +52,92 @@ npm install
 npm run serve
 ```
 
-Por padrão, o comando `npm run serve` disponibiliza o desenvolvimento web em **http://localhost:3000**. A porta pode mudar caso você esteja usando outro servidor. Para execução desktop (Electron), utilize `npm run dev`.
+Abra http://localhost:3000. Para desktop, use `npm run dev`.
 
-## Academia WMK — documentação em português
+Para atualizar uma instalação existente:
 
-- [Manual completo de utilização](docs/manual.html)
-- [Como criar plugins JavaScript](docs/plugins.html)
-- [Aircraft Studio: R22 e matemática dos geradores](docs/aircraft.html)
+```powershell
+git pull origin master
+npm install
+```
 
-## Gerar o primeiro helicóptero
+### Monaco e IA
 
-Atualize o plugin local para 0.3.0. Em um Modelo Genérico vazio, abra **Tools → WMK Factory: Gerar R22 experimental**, selecione escala e resolução. A montagem é low-poly e ainda não tem vidros, texturas ou animações.
+Em outro terminal, na raiz do projeto:
 
-### Próximos passos
+```powershell
+npm run wmk:ai
+```
 
-- Loft 0.2: perfis personalizados e editor de pontos de controle
-- Sweep: curvas e tubos
-- Revolve: superfícies de revolução
-- Montagem paramétrica de peças
-- Aircraft Studio: cabine, cauda, esquis e rotores
-- Exportação e verificação de GLB no WMK Airport Tycoon
-- Documentação de algoritmos e testes
+O servidor local usa http://127.0.0.1:8765 e fornece o Monaco instalado via npm, sem CDN durante o uso. Abra o editor web na porta 3000 ou 8000.
 
-Veja [docs/ROADMAP-WMK.md](docs/ROADMAP-WMK.md).
+### Instalar os plugins
 
-## Licenças e créditos
+Crie um **Modelo Genérico**, em modo Edit. No gerenciador de plugins, carregue os arquivos locais:
 
-O **código original do Blockbench e suas modificações derivadas** continuam sob **GPL-3.0-or-later**, de acordo com [LICENSE.MD](LICENSE.MD). Mantenha os avisos autorais e distribua o código-fonte correspondente ao distribuir versões modificadas.
+- [WMK Code Studio](wmk/plugins/wmk_code_studio.js)
+- [WMK Geometry Lab](wmk/plugins/wmk_geometry_lab.js)
+- [WMK Component Lab](wmk/plugins/wmk_component_lab.js)
 
-O README original do Blockbench declara uma exceção de licenciamento para **plugins e temas externos** que utilizam sua API. O plugin WMK independente em `wmk/plugins/wmk_geometry_lab.js` é disponibilizado sob **licença MIT**, não alterando a licença do núcleo. Confira os termos aplicáveis antes de redistribuir versões integradas.
+Abra o menu **Ferramentas / Tools** e selecione a ação WMK correspondente. Reinstale o plugin ao atualizar sua versão.
 
-- **Projeto original:** [Blockbench — JannisX11 e colaboradores](https://github.com/JannisX11/blockbench)
-- **Desenvolvimento WMK:** Walney Moreira Klein — walneyk@hotmail.com
-- **Licença do núcleo:** GPL-3.0-or-later
-- **Licença do plugin externo WMK:** MIT
-- **Referência de API:** https://www.blockbench.net/wiki/docs/plugin
+## Primeiro modelo por código
 
-Este fork não é um lançamento oficial do projeto Blockbench.
+Cole no Code Studio e clique em Validar e Executar:
 
+```json
+[
+  {
+    "type": "loft",
+    "name": "Cabine experimental",
+    "sections": [[0,1,1],[3,4,3],[6,5,4],[10,2,2]],
+    "segments": 24,
+    "rotation": [0,0,90]
+  }
+]
+```
 
-## WMK Component Lab 0.1.0
+As seções do Loft são [altura, raio X, raio Z]. A rotação orienta a cabine no eixo longitudinal. Salve o projeto em BBMODEL antes de exportar.
 
-Novo plugin independente com nove experimentos: vaso, roda, garrafa, tubo, mola, engrenagem, asa, banco e esqui. Instale `wmk/plugins/wmk_component_lab.js` e abra Tools → WMK Factory: Component Lab. A galeria gera dez malhas. Sintaxe validada; teste visual pendente.
+## Inteligência artificial
 
-- [Manual e matemática do Component Lab](docs/component-lab.html)
-- [Código do plugin](wmk/plugins/wmk_component_lab.js)
+No Code Studio, abra **IA / Agentes**. Cadastre o provedor e o modelo, selecione um agente e descreva a peça. A AI Academy fornece as regras de geometria. Use **Enviar ao Monaco**, revise a receita e execute manualmente.
+
+Provedores iniciais: Ollama, Groq, OpenAI e OpenRouter. As chaves devem permanecer em variáveis de ambiente; não publique segredos.
+
+Exemplo Groq:
+
+```powershell
+$env:GROQ_API_KEY="SUA_CHAVE"
+npm run wmk:ai
+```
+
+## Testes e estado do desenvolvimento
+
+```powershell
+npm run wmk:test
+```
+
+Acompanhe o [GitHub Actions](https://github.com/WalneyNF/WMK-3D-Factory/actions). O Code Studio 0.5 é experimental: a integração Monaco, os provedores, a exportação e a renderização dos novos exemplos ainda precisam de validação prática. O chat atual gera receitas individuais, sem histórico persistente.
+
+## Documentação em português
+
+- [Manual de utilização](docs/manual.html)
+- [Code Studio, Monaco, API e IA](docs/code-studio.html)
+- [Desenvolvimento de plugins](docs/plugins.html)
+- [Aircraft Studio e R22](docs/aircraft.html)
+- [Component Lab e matemática](docs/component-lab.html)
+- [AI Academy](wmk/academy/system-prompt.md)
+- [Roadmap](docs/ROADMAP-WMK.md)
+
+## Créditos e licenciamento
+
+**Desenvolvimento e manutenção WMK:** [Walney Moreira Klein](https://github.com/WalneyNF) — walneyk@hotmail.com.
+
+**Projeto original:** [Blockbench](https://github.com/JannisX11/blockbench), JannisX11 (Jannis Tobias Petersen) e [colaboradores](https://github.com/JannisX11/blockbench/graphs/contributors).
+
+O núcleo original e suas modificações derivadas permanecem sob [GPL-3.0-or-later](LICENSE.MD). A exceção de licenciamento do Blockbench para plugins e temas externos permite licenças independentes; o Geometry Lab externo foi disponibilizado sob MIT. Isso não altera a GPL do núcleo.
+
+Referências: [Blockbench](https://www.blockbench.net/), [API de plugins](https://www.blockbench.net/wiki/docs/plugin), [Three.js](https://threejs.org/), [Monaco Editor](https://github.com/microsoft/monaco-editor).
+
+Este fork é independente e não constitui um lançamento oficial do Blockbench.
