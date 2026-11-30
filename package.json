@@ -152,7 +152,9 @@
 		"check-unused-exports": "npx ts-unused-exports tsconfig.json",
 		"generate-types": "tsc --project tsconfig.json && node ./scripts/convert_types.js",
 		"publish-types": "npm publish ./types",
-		"generate-docs": "npm run generate-types && npx typedoc --options typedoc.json"
+		"generate-docs": "npm run generate-types && npx typedoc --options typedoc.json",
+		"wmk:test": "node --test wmk/tests/geometry.test.mjs",
+		"wmk:ai": "node wmk/ai/server.mjs"
 	},
 	"overrides": {
 		"three": "$three"
@@ -191,7 +193,8 @@
 		"vue": "^2.7.16",
 		"vue-sortable": "^0.1.3",
 		"wintersky": "^1.4.0",
-		"workbox-build": "^7.4.1"
+		"workbox-build": "^7.4.1",
+		"monaco-editor": "0.52.2"
 	},
 	"dependencies": {
 		"@electron/remote": "^2.1.2",
