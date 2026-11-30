@@ -1,0 +1,3 @@
+# WMK AI Studio 0.1
+
+Node.js 20+, sem dependências adicionais. Na raiz do projeto execute `node wmk/ai/server.mjs` e abra http://127.0.0.1:8765. Ollama deve estar ativo e o modelo qwen3:1.7b instalado. Para Groq configure `$env:GROQ_API_KEY` no PowerShell antes de iniciar. Opcional: OLLAMA_MODEL e GROQ_MODEL. Não publique chaves. Selecione provedor e agente, descreva a peça, gere e copie o JSON para Code Studio. A academia é carregada no prompt de sistema. Validação inicial de tipos e quantidade; validação dimensional ocorre no Code Studio. Interface separada, sem CRUD persistente, sem RAG, sem execução automática. Testes de integração pendentes.
