@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import vm from 'node:vm';
+import {readFile} from 'node:fs/promises';
+let api;
+vm.runInNewContext(await readFile(new URL('../plugins/wmk_code_studio.js',import.meta.url),'utf8'),{THREE,WMK_TEST_EXPORT:x=>api=x});
+assert.equal(Object.keys(api.examples).length,50);
+for(const [name,recipe] of Object.entries(api.examples))test(name,()=>{const meshes=api.prepare(JSON.stringify(recipe));assert.equal(meshes.length,recipe.length);for(const m of meshes){assert.ok(m.verts.length>3);assert.ok(m.faces.length>3);assert.ok(m.verts.every(v=>v.every(Number.isFinite)));assert.ok(m.faces.every(f=>f.length===3&&new Set(f).size===3&&f.every(i=>i>=0&&i<m.verts.length)));}});
+test('rejeita tipo desconhecido',()=>assert.throws(()=>api.prepare('[{"type":"invalid"}]')));
+test('rejeita dimensao negativa',()=>assert.throws(()=>api.prepare('[{"type":"box","size":[-1,2,3]}]')));
